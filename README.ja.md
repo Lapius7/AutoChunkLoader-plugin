@@ -18,7 +18,7 @@
 <a href="https://github.com/Lapius7/AutoChunkLoader-plugin/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Lapius7/AutoChunkLoader-plugin?style=flat-square&color=2f81f7"></a>
 </p>
 
-<p><a href="#quick-start">Quick start</a> · <a href="#コマンド">コマンド</a> · <a href="#設定">設定</a> · <a href="#制限">制限</a></p>
+<p><a href="#quick-start">Quick start</a> · <a href="#チェスト-gui">チェスト GUI</a> · <a href="#コマンド">コマンド</a> · <a href="#設定">設定</a> · <a href="#制限">制限</a></p>
 
 <p><img src="assets/chat.png" alt="Paper 26.3 のテストサーバーでの /acl add、/acl info、/acl remove chunk のチャット表示（英語）" width="640"></p>
 
@@ -47,9 +47,25 @@
 > [!NOTE]
 > Paper 26.3 と Java 25 が必要です。ほかの Minecraft バージョンでは、起動時に SEVERE を出して自分を無効化し、何も読み込みません。
 
-1. [Releases](https://github.com/Lapius7/AutoChunkLoader-plugin/releases/latest) から `AutoChunkLoader-0.2.0.jar` をダウンロードして `plugins/` に置き、サーバーを起動します。
+1. [Releases](https://github.com/Lapius7/AutoChunkLoader-plugin/releases/latest) から `AutoChunkLoader-0.2.1.jar` をダウンロードして `plugins/` に置き、サーバーを起動します。
 2. チャンクの上で `/acl add` を実行します。`/acl here` で確認できます。
 3. 削除するときは `/acl remove` です。
+
+## チェスト GUI
+
+ゲーム内で引数なしの `/acl` を実行すると、チェスト画面が開きます。コマンドでできる操作は、この画面のクリックだけで行えます。コマンドもそのまま使えます。
+
+| 画面 | できること |
+|---|---|
+| メイン | 範囲の追加、一覧、今いるチャンクの詳細と削除、spawn と randomtick の一括切替、Inspector、元に戻す・やり直し、ヘルプ、reload |
+| 追加 | 半径を選んで追加。中心の移動（Shift で 16 チャンク）、ワールドの切替、2 点選択、既存グループへのチャンク追加 |
+| 詳細 | 拡大・縮小、チャンクの追加・削除、チャンクマップ、spawn と randomtick の切替、名前変更、削除 |
+| 設定（admin のみ） | `config.yml` の全キーを変更。数値は左クリックで増、右クリックで減（Shift で大きく） |
+
+- 名前は自動で付きます。指定するときは名札をクリックし、チャットに入力します。入力した内容はほかの人に表示されません。`cancel` か `キャンセル` で中止でき、60 秒で時間切れになります。
+- 削除の前に確認画面が出ます。
+- 権限はコマンドと同じです。
+- 画面内のアイテムは取り出せません。
 
 ## コマンド
 
@@ -60,6 +76,7 @@
 
 | コマンド | 内容 |
 |---|---|
+| `/acl` | チェスト GUI を開く（コンソールではヘルプ） |
 | `/acl here` | 今いるチャンクの状態（登録の有無、グループ、ロードレベル） |
 | `/acl add [名前] [半径]` | 今いるチャンクを登録（名前を省くと自動で付く） |
 | `/acl add <名前> <x> <z> [半径] [ワールド]` | チャンク座標で登録 |
