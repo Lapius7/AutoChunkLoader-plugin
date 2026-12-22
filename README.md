@@ -18,7 +18,7 @@
 <a href="https://github.com/Lapius7/AutoChunkLoader-plugin/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Lapius7/AutoChunkLoader-plugin?style=flat-square&color=2f81f7"></a>
 </p>
 
-<p><a href="#quick-start">Quick start</a> · <a href="#commands">Commands</a> · <a href="#configuration">Configuration</a> · <a href="#limits">Limits</a></p>
+<p><a href="#quick-start">Quick start</a> · <a href="#chest-gui">Chest GUI</a> · <a href="#commands">Commands</a> · <a href="#configuration">Configuration</a> · <a href="#limits">Limits</a></p>
 
 <p><img src="assets/chat.png" alt="Chat output of /acl add, /acl info and /acl remove chunk on a Paper 26.3 test server" width="640"></p>
 
@@ -47,9 +47,25 @@ Stand in a chunk and run `/acl add`. The plugin keeps that chunk loaded until yo
 > [!NOTE]
 > Requires Paper 26.3 and Java 25. On any other Minecraft version the plugin logs a SEVERE message at startup, disables itself and loads nothing.
 
-1. Download `AutoChunkLoader-0.2.0.jar` from [Releases](https://github.com/Lapius7/AutoChunkLoader-plugin/releases/latest) and put it in `plugins/`, then start the server.
+1. Download `AutoChunkLoader-0.2.1.jar` from [Releases](https://github.com/Lapius7/AutoChunkLoader-plugin/releases/latest) and put it in `plugins/`, then start the server.
 2. Stand in a chunk and run `/acl add`. Check it with `/acl here`.
 3. Remove it with `/acl remove`.
+
+## Chest GUI
+
+Run `/acl` with no arguments in game to open the chest screen. Everything the commands do can be done there by clicking. The commands still work.
+
+| Screen | What you can do |
+|---|---|
+| Main | Add an area, list groups, open or remove the group at your chunk, switch spawn / random tick for all groups, Inspector, undo / redo, help, reload |
+| Add | Pick a radius. Move the centre (Shift: 16 chunks), change world, use two-point selection, add a chunk to an existing group |
+| Detail | Grow or shrink, add or remove chunks, chunk map, spawn and random tick switches, rename, delete |
+| Settings (admin only) | Change every key in `config.yml`. For numbers, left click raises and right click lowers (Shift: bigger step) |
+
+- Groups are named automatically. To choose a name, click the name tag, type it in the anvil that opens, and take the name tag on the right. Chat is not used. Closing the screen cancels.
+- Deleting asks for confirmation.
+- Permissions are the same as for the commands.
+- Items in the screens cannot be taken out.
 
 ## Commands
 
@@ -60,6 +76,7 @@ Stand in a chunk and run `/acl add`. The plugin keeps that chunk loaded until yo
 
 | Command | What it does |
 |---|---|
+| `/acl` | Open the chest GUI (help in the console) |
 | `/acl here` | Status of the current chunk: registered or not, group, load level |
 | `/acl add [name] [radius]` | Register the current chunk (auto-named when no name is given) |
 | `/acl add <name> <x> <z> [radius] [world]` | Register by chunk coordinates |

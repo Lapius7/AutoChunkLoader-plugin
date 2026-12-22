@@ -244,3 +244,129 @@ toggles:
   empty: '<gray>グループがありません</gray>'
   state-on: '<green>ON</green>'
   state-off: '<red>OFF</red>'
+
+gui:
+  title:
+    input: '名前を入力'
+    main: 'AutoChunkLoader'
+    add: '範囲を追加'
+    list: 'グループ一覧 <page>/<pages>'
+    detail: '詳細: <name>'
+    confirm: '削除の確認: <name>'
+    map: 'チャンクマップ: <name>'
+    spawn: '自然スポーン <page>/<pages>'
+    randomtick: 'ランダムティック <page>/<pages>'
+    settings: '設定 (config.yml)'
+  unset: '未設定'
+  denied: '<red>権限がありません</red>'
+  error: '<red>実行できませんでした</red>'
+  input:
+    hint: '<gray>上の欄に名前を入力</gray>'
+    confirm: '<yellow>クリックで決定</yellow>'
+  back: {name: '<white>戻る</white>', lore: '<gray>前の画面へ</gray>'}
+  close: {name: '<red>閉じる</red>', lore: '<gray>GUI を閉じる</gray>'}
+  prev: {name: '<aqua>前のページ</aqua>', lore: '<gray>クリックで移動</gray>'}
+  next: {name: '<aqua>次のページ</aqua>', lore: '<gray>クリックで移動</gray>'}
+  empty: {name: '<gray>グループがありません</gray>', lore: '<gray>「範囲を追加」で登録できます</gray>'}
+  here:
+    name: '<aqua>今いるチャンク</aqua>'
+    lore: "<gray><world> (<x>, <z>)</gray>\n<gray>ブロック <bx1>..<bx2> / <bz1>..<bz2></gray>\n<gray>ロードレベル: <white><level></white></gray>\n<gray>グループ: <white><groups></white></gray>"
+    none: '未登録'
+    tickets: '<gray>チケット: <white><tickets></white></gray>'
+    no-tickets: 'なし'
+    click: '<yellow>クリックで詳細</yellow>'
+  add: {name: '<green>範囲を追加</green>', lore: '<gray>半径や 2 点を選んで登録</gray>'}
+  list: {name: '<aqua>グループ一覧</aqua>', lore: '<gray><count> 件 / <chunks> チャンク</gray>'}
+  remove-here: {name: '<red>今いる場所のグループを削除</red>', lore: '<gray>確認のあと削除</gray>'}
+  spawn-all: {name: '<green>自然スポーン</green>', lore: '<gray>グループごと・全部の ON/OFF</gray>'}
+  tick-all: {name: '<green>ランダムティック</green>', lore: '<gray>グループごと・全部の ON/OFF</gray>'}
+  inspector: {name: '<yellow>境界表示: <state></yellow>', lore: '<gray>自分だけに外周を表示</gray>'}
+  inspectorall: {name: '<yellow>全員に境界表示: <state></yellow>', lore: '<gray>管理者用。全員に強制</gray>'}
+  undo: {name: '<yellow>取り消し</yellow>', lore: '<gray>残り <n> 件</gray>'}
+  redo: {name: '<aqua>やり直し</aqua>', lore: '<gray>残り <n> 件</gray>'}
+  help: {name: '<white>コマンド一覧</white>', lore: '<gray>チャットに表示</gray>'}
+  settings: {name: '<light_purple>設定</light_purple>', lore: '<gray>上限・スポーン・境界表示など</gray>'}
+  reload: {name: '<white>再読み込み</white>', lore: '<gray>config と言語ファイル</gray>'}
+  center:
+    name: '<aqua>登録する中心</aqua>'
+    lore: "<gray><world> (<x>, <z>)</gray>\n<gray>名前: <white><name></white></gray>"
+  radius:
+    name: '<green><size> を登録</green>'
+    lore: "<gray>半径 <r> / <chunks> チャンク</gray>\n<yellow>クリックで登録</yellow>"
+  move-west: {name: '<white>西へ</white>', lore: '<gray>1 チャンク (shift: 大きく)</gray>'}
+  move-east: {name: '<white>東へ</white>', lore: '<gray>1 チャンク (shift: 大きく)</gray>'}
+  move-north: {name: '<white>北へ</white>', lore: '<gray>1 チャンク (shift: 大きく)</gray>'}
+  move-south: {name: '<white>南へ</white>', lore: '<gray>1 チャンク (shift: 大きく)</gray>'}
+  follow: {name: '<white>現在地に戻す</white>', lore: '<gray>中心を今いるチャンクに</gray>'}
+  world: {name: '<white>ワールド: <world></white>', lore: '<gray>クリックで切り替え</gray>'}
+  name:
+    name: '<light_purple>名前: <name></light_purple>'
+    lore: "<gray>左クリック: 金床で入力</gray>\n<gray>右クリック: 自動に戻す</gray>"
+    auto: '自動'
+  pos1: {name: '<red>pos1</red>', lore: "<gray><pos></gray>\n<yellow>今いるチャンクに設定</yellow>"}
+  pos2: {name: '<blue>pos2</blue>', lore: "<gray><pos></gray>\n<yellow>今いるチャンクに設定</yellow>"}
+  add-sel: {name: '<green>2 点の範囲を登録</green>', lore: '<gray>pos1 と pos2 で囲む範囲</gray>'}
+  add-to: {name: '<white>既存グループに足す</white>', lore: '<gray>一覧で選び「このチャンクを足す」</gray>'}
+  group:
+    name: '<white><name></white>'
+    lore: "<gray><world> (<x>, <z>)</gray>\n<gray><chunks> チャンク / <owner></gray>\n<gray>スポーン <spawn> / ティック <tick></gray>"
+  info:
+    lore: "<gray>範囲 <x1>,<z1> 〜 <x2>,<z2> (<w>×<d>、<regions> 領域)</gray>\n<gray>ブロック <bx1>..<bx2> / <bz1>..<bz2></gray>\n<gray>作成 <created></gray>"
+    level: '<dark_gray><level> <n>/<total></dark_gray>'
+  grow: {name: '<green>広げる +1</green>', lore: '<gray>全方向に 1 (shift: 2)</gray>'}
+  shrink: {name: '<gold>縮める -1</gold>', lore: '<gray>全方向に 1 (shift: 2)</gray>'}
+  expand: {name: '<green>今いる場所まで広げる</green>', lore: '<gray>今いるチャンクを含む範囲に</gray>'}
+  chunk-add: {name: '<green>今いるチャンクを足す</green>', lore: '<gray>このグループに追加</gray>'}
+  chunk-remove: {name: '<gold>今いるチャンクを外す</gold>', lore: '<gray>このグループから除外</gray>'}
+  map: {name: '<aqua>チャンクマップ</aqua>', lore: '<gray>クリックで 1 チャンクずつ足す・外す</gray>'}
+  spawn:
+    name: '<green>自然スポーン: <state></green>'
+    lore: '<yellow>クリックで切り替え</yellow>'
+    disabled: '<red>config で無効</red>'
+  tick:
+    name: '<green>ランダムティック: <state></green>'
+    lore: '<yellow>クリックで切り替え</yellow>'
+    disabled: '<red>使用できません</red>'
+  rename: {name: '<light_purple>名前を変更</light_purple>', lore: '<gray>新しい名前を金床で入力</gray>'}
+  delete: {name: '<red>グループを削除</red>', lore: '<gray>確認のあと削除</gray>'}
+  cancel: {name: '<green>やめる</green>', lore: '<gray>削除しない</gray>'}
+  confirm: {name: '<red><b>削除する</b></red>', lore: '<gray>グループを削除します</gray>'}
+  cell:
+    name: '<white>チャンク <x>, <z></white>'
+    in: '<yellow>クリックで外す</yellow>'
+    out: '<yellow>クリックで足す</yellow>'
+    others: '<gold>他のグループ: <groups></gold>'
+    you: '<aqua>現在地</aqua>'
+  toggle:
+    name: '<white><name></white>: <state>'
+    click: '<yellow>クリックで切り替え</yellow>'
+  all-on: {name: '<green>全部 ON</green>', lore: '<gray>操作できる全グループ</gray>'}
+  all-off: {name: '<red>全部 OFF</red>', lore: '<gray>操作できる全グループ</gray>'}
+  setting:
+    name: '<white><key></white>'
+    value: '<gray>現在: <green><value></green></gray>'
+    number: "<yellow>左 +  右 -  (shift: 大きく)</yellow>"
+    toggle: '<yellow>クリックで切り替え</yellow>'
+    color: "<yellow>左: 次の色  右: 前の色</yellow>"
+    language: '<gray>表示言語</gray>'
+    limits-max-radius: '<gray>半径指定の上限</gray>'
+    limits-max-chunks-per-group: '<gray>1 グループのチャンク上限</gray>'
+    limits-max-chunks-total: '<gray>サーバー全体のチャンク上限</gray>'
+    limits-max-groups-per-player: '<gray>1 人のグループ数上限</gray>'
+    spawn-enabled: '<gray>自然スポーン機能</gray>'
+    undo-limit: '<gray>取り消しの保持数 (0 で無効)</gray>'
+    list-page-size: '<gray>/acl list の 1 ページの件数</gray>'
+    inspector-mode: '<gray>境界表示の描き方</gray>'
+    inspector-radius: '<gray>描画する周囲のチャンク数</gray>'
+    inspector-height: '<gray>上下に描く高さ</gray>'
+    inspector-interval-ticks: '<gray>描画の間隔 (tick)</gray>'
+    inspector-step: '<gray>粒の間隔 (ブロック)</gray>'
+    inspector-ring-spacing: '<gray>横線の間隔 (full のみ)</gray>'
+    inspector-post-spacing: '<gray>縦線の間隔 (full のみ)</gray>'
+    inspector-falloff: '<gray>遠くを間引く距離</gray>'
+    inspector-max-particles: '<gray>粒子数の上限 (自分で ON)</gray>'
+    inspector-all-max-particles: '<gray>粒子数の上限 (全員表示)</gray>'
+    inspector-color: '<gray>辺の色</gray>'
+    inspector-size: '<gray>辺の粒の大きさ</gray>'
+    inspector-corner-color: '<gray>角の色</gray>'
+    inspector-corner-size: '<gray>角の粒の大きさ</gray>'
