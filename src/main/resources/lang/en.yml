@@ -244,3 +244,129 @@ toggles:
   empty: '<gray>No groups yet</gray>'
   state-on: '<green>ON</green>'
   state-off: '<red>OFF</red>'
+
+gui:
+  title:
+    main: 'AutoChunkLoader'
+    add: 'Add area'
+    list: 'Groups <page>/<pages>'
+    detail: 'Group: <name>'
+    confirm: 'Delete <name>?'
+    map: 'Chunk map: <name>'
+    spawn: 'Natural spawning <page>/<pages>'
+    randomtick: 'Random ticks <page>/<pages>'
+    settings: 'Settings (config.yml)'
+  unset: 'not set'
+  denied: '<red>No permission</red>'
+  error: '<red>Could not do that</red>'
+  input:
+    name: 'Type the name in chat <dark_gray>(cancel to stop, 60 s)</dark_gray>'
+    cancelled: 'Input cancelled'
+    timeout: 'Input timed out'
+  back: {name: '<white>Back</white>', lore: '<gray>Previous screen</gray>'}
+  close: {name: '<red>Close</red>', lore: '<gray>Close the GUI</gray>'}
+  prev: {name: '<aqua>Previous page</aqua>', lore: '<gray>Click to move</gray>'}
+  next: {name: '<aqua>Next page</aqua>', lore: '<gray>Click to move</gray>'}
+  empty: {name: '<gray>No groups</gray>', lore: '<gray>Register one with "Add area"</gray>'}
+  here:
+    name: '<aqua>This chunk</aqua>'
+    lore: "<gray><world> (<x>, <z>)</gray>\n<gray>Blocks <bx1>..<bx2> / <bz1>..<bz2></gray>\n<gray>Load level: <white><level></white></gray>\n<gray>Group: <white><groups></white></gray>"
+    none: 'not registered'
+    tickets: '<gray>Tickets: <white><tickets></white></gray>'
+    no-tickets: 'none'
+    click: '<yellow>Click for details</yellow>'
+  add: {name: '<green>Add area</green>', lore: '<gray>Pick a radius or two corners</gray>'}
+  list: {name: '<aqua>Groups</aqua>', lore: '<gray><count> groups / <chunks> chunks</gray>'}
+  remove-here: {name: '<red>Delete the group here</red>', lore: '<gray>Asks first</gray>'}
+  spawn-all: {name: '<green>Natural spawning</green>', lore: '<gray>ON/OFF per group or all</gray>'}
+  tick-all: {name: '<green>Random ticks</green>', lore: '<gray>ON/OFF per group or all</gray>'}
+  inspector: {name: '<yellow>Outline: <state></yellow>', lore: '<gray>Shown only to you</gray>'}
+  inspectorall: {name: '<yellow>Outline for everyone: <state></yellow>', lore: '<gray>Admin: force it on everyone</gray>'}
+  undo: {name: '<yellow>Undo</yellow>', lore: '<gray><n> left</gray>'}
+  redo: {name: '<aqua>Redo</aqua>', lore: '<gray><n> left</gray>'}
+  help: {name: '<white>Command help</white>', lore: '<gray>Printed in chat</gray>'}
+  settings: {name: '<light_purple>Settings</light_purple>', lore: '<gray>Limits, spawning, outline</gray>'}
+  reload: {name: '<white>Reload</white>', lore: '<gray>Config and language files</gray>'}
+  center:
+    name: '<aqua>Centre to register</aqua>'
+    lore: "<gray><world> (<x>, <z>)</gray>\n<gray>Name: <white><name></white></gray>"
+  radius:
+    name: '<green>Register <size></green>'
+    lore: "<gray>Radius <r> / <chunks> chunks</gray>\n<yellow>Click to register</yellow>"
+  move-west: {name: '<white>West</white>', lore: '<gray>1 chunk (shift: more)</gray>'}
+  move-east: {name: '<white>East</white>', lore: '<gray>1 chunk (shift: more)</gray>'}
+  move-north: {name: '<white>North</white>', lore: '<gray>1 chunk (shift: more)</gray>'}
+  move-south: {name: '<white>South</white>', lore: '<gray>1 chunk (shift: more)</gray>'}
+  follow: {name: '<white>Back to me</white>', lore: '<gray>Centre on your chunk</gray>'}
+  world: {name: '<white>World: <world></white>', lore: '<gray>Click to switch</gray>'}
+  name:
+    name: '<light_purple>Name: <name></light_purple>'
+    lore: "<gray>Left click: type it in chat</gray>\n<gray>Right click: automatic</gray>"
+    auto: 'automatic'
+  pos1: {name: '<red>pos1</red>', lore: "<gray><pos></gray>\n<yellow>Set to your chunk</yellow>"}
+  pos2: {name: '<blue>pos2</blue>', lore: "<gray><pos></gray>\n<yellow>Set to your chunk</yellow>"}
+  add-sel: {name: '<green>Register the two corners</green>', lore: '<gray>Area between pos1 and pos2</gray>'}
+  add-to: {name: '<white>Add to a group</white>', lore: '<gray>Pick one, then "Add this chunk"</gray>'}
+  group:
+    name: '<white><name></white>'
+    lore: "<gray><world> (<x>, <z>)</gray>\n<gray><chunks> chunks / <owner></gray>\n<gray>Spawn <spawn> / ticks <tick></gray>"
+  info:
+    lore: "<gray>Range <x1>,<z1> to <x2>,<z2> (<w>×<d>, <regions> regions)</gray>\n<gray>Blocks <bx1>..<bx2> / <bz1>..<bz2></gray>\n<gray>Created <created></gray>"
+    level: '<dark_gray><level> <n>/<total></dark_gray>'
+  grow: {name: '<green>Grow +1</green>', lore: '<gray>1 on every side (shift: 2)</gray>'}
+  shrink: {name: '<gold>Shrink -1</gold>', lore: '<gray>1 on every side (shift: 2)</gray>'}
+  expand: {name: '<green>Expand to me</green>', lore: '<gray>Include your chunk</gray>'}
+  chunk-add: {name: '<green>Add this chunk</green>', lore: '<gray>Add your chunk to the group</gray>'}
+  chunk-remove: {name: '<gold>Remove this chunk</gold>', lore: '<gray>Take your chunk out</gray>'}
+  map: {name: '<aqua>Chunk map</aqua>', lore: '<gray>Add or remove single chunks</gray>'}
+  spawn:
+    name: '<green>Natural spawning: <state></green>'
+    lore: '<yellow>Click to switch</yellow>'
+    disabled: '<red>Disabled in config</red>'
+  tick:
+    name: '<green>Random ticks: <state></green>'
+    lore: '<yellow>Click to switch</yellow>'
+    disabled: '<red>Not available</red>'
+  rename: {name: '<light_purple>Rename</light_purple>', lore: '<gray>Type the new name in chat</gray>'}
+  delete: {name: '<red>Delete group</red>', lore: '<gray>Asks first</gray>'}
+  cancel: {name: '<green>Cancel</green>', lore: '<gray>Keep it</gray>'}
+  confirm: {name: '<red><b>Delete</b></red>', lore: '<gray>Deletes the group</gray>'}
+  cell:
+    name: '<white>Chunk <x>, <z></white>'
+    in: '<yellow>Click to remove</yellow>'
+    out: '<yellow>Click to add</yellow>'
+    others: '<gold>Also in: <groups></gold>'
+    you: '<aqua>You are here</aqua>'
+  toggle:
+    name: '<white><name></white>: <state>'
+    click: '<yellow>Click to switch</yellow>'
+  all-on: {name: '<green>All ON</green>', lore: '<gray>Every group you may change</gray>'}
+  all-off: {name: '<red>All OFF</red>', lore: '<gray>Every group you may change</gray>'}
+  setting:
+    name: '<white><key></white>'
+    value: '<gray>Now: <green><value></green></gray>'
+    number: "<yellow>Left +  right -  (shift: more)</yellow>"
+    toggle: '<yellow>Click to switch</yellow>'
+    color: "<yellow>Left: next colour  right: previous</yellow>"
+    language: '<gray>Message language</gray>'
+    limits-max-radius: '<gray>Largest radius</gray>'
+    limits-max-chunks-per-group: '<gray>Chunks per group</gray>'
+    limits-max-chunks-total: '<gray>Chunks on the whole server</gray>'
+    limits-max-groups-per-player: '<gray>Groups per player</gray>'
+    spawn-enabled: '<gray>Natural spawning feature</gray>'
+    undo-limit: '<gray>Undo steps kept (0 = off)</gray>'
+    list-page-size: '<gray>Rows per /acl list page</gray>'
+    inspector-mode: '<gray>How the outline is drawn</gray>'
+    inspector-radius: '<gray>Chunks drawn around you</gray>'
+    inspector-height: '<gray>Height drawn up and down</gray>'
+    inspector-interval-ticks: '<gray>Redraw interval (ticks)</gray>'
+    inspector-step: '<gray>Particle spacing (blocks)</gray>'
+    inspector-ring-spacing: '<gray>Horizontal line gap (full)</gray>'
+    inspector-post-spacing: '<gray>Vertical line gap (full)</gray>'
+    inspector-falloff: '<gray>Distance for thinning</gray>'
+    inspector-max-particles: '<gray>Particle cap (own toggle)</gray>'
+    inspector-all-max-particles: '<gray>Particle cap (forced)</gray>'
+    inspector-color: '<gray>Edge colour</gray>'
+    inspector-size: '<gray>Edge particle size</gray>'
+    inspector-corner-color: '<gray>Corner colour</gray>'
+    inspector-corner-size: '<gray>Corner particle size</gray>'

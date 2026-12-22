@@ -66,6 +66,9 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
     private final org.lapius7.autochunkloader.spawn.SpawnService spawner;
     private final org.lapius7.autochunkloader.randomtick.RandomTickService randomTicks;
     private final org.lapius7.autochunkloader.undo.UndoService undo;
+    private org.lapius7.autochunkloader.gui.Gui gui;
+
+    public void gui(org.lapius7.autochunkloader.gui.Gui gui) { this.gui = gui; }
 
     private Messages m() { return plugin.messages(); }
     private Fail fail(String key, net.kyori.adventure.text.minimessage.tag.resolver.TagResolver... r) { return new Fail(m().err(key, r)); }
@@ -75,6 +78,10 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
     // =================================================================== execute
     @Override
     public boolean onCommand(CommandSender s, Command cmd, String label, String[] a) {
+        if (a.length == 0 && s instanceof Player pl) {
+            gui.open(pl);
+            return true;
+        }
         String first = a.length == 0 ? "" : a[0].toLowerCase(Locale.ROOT);
         boolean tracked = s instanceof Player && UNDOABLE.contains(first) && undo.limit() > 0;
         var before = tracked ? undo.capture() : null;
@@ -134,6 +141,7 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
                         .append(Component.space()).append(m().button("btn.help", "hover.help", "/acl help", true)));
             }
         } catch (Fail f) {
+            if (s instanceof Player pl) gui.failed(pl, f.msg);
             s.sendMessage(f.msg);
         }
         return true;
@@ -173,7 +181,7 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
     private static int cx(Location l) { return Math.floorDiv(l.getBlockX(), 16); }
     private static int cz(Location l) { return Math.floorDiv(l.getBlockZ(), 16); }
 
-    private String ownerName(ChunkGroup g) {
+    public String ownerName(ChunkGroup g) {
         if (g.owner().equals(ChunkGroup.NO_OWNER)) return m().raw("owner.console");
         OfflinePlayer op = Bukkit.getOfflinePlayer(g.owner());
         return op.getName() != null ? op.getName() : g.owner().toString().substring(0, 8);
@@ -198,6 +206,16 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
         if (mgr.get(name) != null) throw fail("err.name-taken", p("name", name));
         if (SUBS.contains(name.toLowerCase(Locale.ROOT)) || RESERVED.contains(name.toLowerCase(Locale.ROOT)))
             throw fail("err.reserved-name", p("name", name));
+    }
+
+    /** Why this can not be a new group name, or null when it can. */
+    public Component nameError(String name) {
+        try {
+            checkName(name);
+            return null;
+        } catch (Fail f) {
+            return f.msg;
+        }
     }
 
     private World world(String name) {
@@ -230,7 +248,8 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
         int rest;           // index of the first geometry arg
         if (a.length == 0) {
             name = null; rest = 0;
-        } else if (a[0].chars().allMatch(Character::isDigit)) {   // "/acl add 2": radius only, auto name
+        } else if (a[0].chars().allMatch(Character::isDigit)    // "/acl add 2": radius only, auto name
+                || a[0].equalsIgnoreCase("sel") || a[0].equalsIgnoreCase("selection")) {
             name = null; rest = 0;
         } else {
             name = a[0]; rest = 1;
@@ -300,7 +319,7 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
                 .append(Component.space()).append(m().button("btn.info", "hover.info", "/acl info " + grp.name(), true)));
     }
 
-    private String autoName(int x1, int z1, int x2, int z2) {
+    public String autoName(int x1, int z1, int x2, int z2) {
         String base = ((x1 == x2 && z1 == z2) ? "chunk_" : "area_") + nc(x1) + "_" + nc(z1);
         String n = base;
         for (int i = 2; mgr.get(n) != null; i++) n = base + "-" + i;
@@ -523,7 +542,7 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
         send(s, lines);
     }
 
-    private boolean canManage(CommandSender s, ChunkGroup g) {
+    public boolean canManage(CommandSender s, ChunkGroup g) {
         if (!(has(s, "manage") || isAdmin(s))) return false;
         return isAdmin(s) || (s instanceof Player pl && pl.getUniqueId().equals(g.owner()));
     }
@@ -662,6 +681,20 @@ public final class AclCommand implements CommandExecutor, TabCompleter {
         Flag(String cmd, String perm, String title) { this.cmd = cmd; this.perm = perm; this.title = title; }
         boolean get(ChunkGroup g) { return this == SPAWN ? g.spawn() : g.randomTick(); }
         void set(ChunkGroup g, boolean v) { if (this == SPAWN) g.spawn(v); else g.randomTick(v); }
+    }
+
+    /** May the sender flip the "spawn" / "randomtick" switch of this group? */
+    public boolean canSwitch(CommandSender s, ChunkGroup g, String flag) {
+        return canSwitch(s, g, Flag.valueOf(flag.toUpperCase(Locale.ROOT)));
+    }
+
+    /** Same check as the command's permission gate (admin passes everything). */
+    public boolean allowed(CommandSender s, String perm) { return has(s, perm) || isAdmin(s); }
+
+    /** pos1 / pos2 of the player as {x, z}, or null. */
+    public int[] selection(Player p, boolean first) {
+        Sel s = (first ? pos1 : pos2).get(p.getUniqueId());
+        return s == null ? null : new int[]{s.x, s.z};
     }
 
     private boolean canSwitch(CommandSender s, ChunkGroup g, Flag f) {

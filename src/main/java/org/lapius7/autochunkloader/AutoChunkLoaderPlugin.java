@@ -8,6 +8,7 @@ import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.lapius7.autochunkloader.command.AclCommand;
+import org.lapius7.autochunkloader.gui.Gui;
 import org.lapius7.autochunkloader.inspector.Inspector;
 import org.lapius7.autochunkloader.lang.Messages;
 import org.lapius7.autochunkloader.loader.GroupManager;
@@ -24,6 +25,7 @@ public final class AutoChunkLoaderPlugin extends JavaPlugin implements Listener 
     private RandomTickService randomTicks;
     private AclCommand command;
     private UndoService undo;
+    private Gui gui;
 
     public Messages messages() { return messages; }
 
@@ -55,6 +57,9 @@ public final class AutoChunkLoaderPlugin extends JavaPlugin implements Listener 
         randomTicks.start();
         undo = new UndoService(this, groups);
         command = new AclCommand(this, groups, inspector, spawner, randomTicks, undo);
+        gui = new Gui(this, groups, inspector, spawner, randomTicks, undo, command);
+        command.gui(gui);
+        getServer().getPluginManager().registerEvents(gui, this);
         PluginCommand pc = getCommand("acl");
         if (pc != null) {
             pc.setExecutor(command);
@@ -66,6 +71,7 @@ public final class AutoChunkLoaderPlugin extends JavaPlugin implements Listener 
 
     @Override
     public void onDisable() {
+        if (gui != null) gui.closeAll();
         if (inspector != null) inspector.shutdown();
         if (spawner != null) spawner.stop();
         if (randomTicks != null) randomTicks.stop();
@@ -92,6 +98,7 @@ public final class AutoChunkLoaderPlugin extends JavaPlugin implements Listener 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         command.forget(e.getPlayer().getUniqueId());
+        gui.forget(e.getPlayer().getUniqueId());
         undo.forget(e.getPlayer().getUniqueId());
     }
 }
