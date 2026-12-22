@@ -247,6 +247,7 @@ toggles:
 
 gui:
   title:
+    input: '名前を入力'
     main: 'AutoChunkLoader'
     add: '範囲を追加'
     list: 'グループ一覧 <page>/<pages>'
@@ -260,9 +261,8 @@ gui:
   denied: '<red>権限がありません</red>'
   error: '<red>実行できませんでした</red>'
   input:
-    name: '名前をチャットに入力してください <dark_gray>(cancel で中止、60 秒)</dark_gray>'
-    cancelled: '入力を中止しました'
-    timeout: '入力の時間切れです'
+    hint: '<gray>上の欄に名前を入力</gray>'
+    confirm: '<yellow>クリックで決定</yellow>'
   back: {name: '<white>戻る</white>', lore: '<gray>前の画面へ</gray>'}
   close: {name: '<red>閉じる</red>', lore: '<gray>GUI を閉じる</gray>'}
   prev: {name: '<aqua>前のページ</aqua>', lore: '<gray>クリックで移動</gray>'}
@@ -301,7 +301,7 @@ gui:
   world: {name: '<white>ワールド: <world></white>', lore: '<gray>クリックで切り替え</gray>'}
   name:
     name: '<light_purple>名前: <name></light_purple>'
-    lore: "<gray>左クリック: チャットで指定</gray>\n<gray>右クリック: 自動に戻す</gray>"
+    lore: "<gray>左クリック: 金床で入力</gray>\n<gray>右クリック: 自動に戻す</gray>"
     auto: '自動'
   pos1: {name: '<red>pos1</red>', lore: "<gray><pos></gray>\n<yellow>今いるチャンクに設定</yellow>"}
   pos2: {name: '<blue>pos2</blue>', lore: "<gray><pos></gray>\n<yellow>今いるチャンクに設定</yellow>"}
@@ -327,7 +327,7 @@ gui:
     name: '<green>ランダムティック: <state></green>'
     lore: '<yellow>クリックで切り替え</yellow>'
     disabled: '<red>使用できません</red>'
-  rename: {name: '<light_purple>名前を変更</light_purple>', lore: '<gray>新しい名前をチャットに入力</gray>'}
+  rename: {name: '<light_purple>名前を変更</light_purple>', lore: '<gray>新しい名前を金床で入力</gray>'}
   delete: {name: '<red>グループを削除</red>', lore: '<gray>確認のあと削除</gray>'}
   cancel: {name: '<green>やめる</green>', lore: '<gray>削除しない</gray>'}
   confirm: {name: '<red><b>削除する</b></red>', lore: '<gray>グループを削除します</gray>'}

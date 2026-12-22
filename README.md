@@ -62,7 +62,7 @@ Run `/acl` with no arguments in game to open the chest screen. Everything the co
 | Detail | Grow or shrink, add or remove chunks, chunk map, spawn and random tick switches, rename, delete |
 | Settings (admin only) | Change every key in `config.yml`. For numbers, left click raises and right click lowers (Shift: bigger step) |
 
-- Groups are named automatically. To choose a name, click the name tag and type it in chat. Other players do not see what you type. `cancel` aborts, and the prompt times out after 60 seconds.
+- Groups are named automatically. To choose a name, click the name tag, type it in the anvil that opens, and take the name tag on the right. Chat is not used. Closing the screen cancels.
 - Deleting asks for confirmation.
 - Permissions are the same as for the commands.
 - Items in the screens cannot be taken out.

@@ -247,6 +247,7 @@ toggles:
 
 gui:
   title:
+    input: 'Enter a name'
     main: 'AutoChunkLoader'
     add: 'Add area'
     list: 'Groups <page>/<pages>'
@@ -260,9 +261,8 @@ gui:
   denied: '<red>No permission</red>'
   error: '<red>Could not do that</red>'
   input:
-    name: 'Type the name in chat <dark_gray>(cancel to stop, 60 s)</dark_gray>'
-    cancelled: 'Input cancelled'
-    timeout: 'Input timed out'
+    hint: '<gray>Type the name in the box above</gray>'
+    confirm: '<yellow>Click to confirm</yellow>'
   back: {name: '<white>Back</white>', lore: '<gray>Previous screen</gray>'}
   close: {name: '<red>Close</red>', lore: '<gray>Close the GUI</gray>'}
   prev: {name: '<aqua>Previous page</aqua>', lore: '<gray>Click to move</gray>'}
@@ -301,7 +301,7 @@ gui:
   world: {name: '<white>World: <world></white>', lore: '<gray>Click to switch</gray>'}
   name:
     name: '<light_purple>Name: <name></light_purple>'
-    lore: "<gray>Left click: type it in chat</gray>\n<gray>Right click: automatic</gray>"
+    lore: "<gray>Left click: type it in an anvil</gray>\n<gray>Right click: automatic</gray>"
     auto: 'automatic'
   pos1: {name: '<red>pos1</red>', lore: "<gray><pos></gray>\n<yellow>Set to your chunk</yellow>"}
   pos2: {name: '<blue>pos2</blue>', lore: "<gray><pos></gray>\n<yellow>Set to your chunk</yellow>"}
@@ -327,7 +327,7 @@ gui:
     name: '<green>Random ticks: <state></green>'
     lore: '<yellow>Click to switch</yellow>'
     disabled: '<red>Not available</red>'
-  rename: {name: '<light_purple>Rename</light_purple>', lore: '<gray>Type the new name in chat</gray>'}
+  rename: {name: '<light_purple>Rename</light_purple>', lore: '<gray>Type the new name in an anvil</gray>'}
   delete: {name: '<red>Delete group</red>', lore: '<gray>Asks first</gray>'}
   cancel: {name: '<green>Cancel</green>', lore: '<gray>Keep it</gray>'}
   confirm: {name: '<red><b>Delete</b></red>', lore: '<gray>Deletes the group</gray>'}

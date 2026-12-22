@@ -1,8 +1,6 @@
 package org.lapius7.autochunkloader.gui;
 
-import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Material;
@@ -15,8 +13,11 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.PrepareAnvilEvent;
+import org.bukkit.inventory.MenuType;
+import org.bukkit.inventory.view.AnvilView;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.scheduler.BukkitTask;
 import org.lapius7.autochunkloader.AutoChunkLoaderPlugin;
 import org.lapius7.autochunkloader.command.AclCommand;
 import org.lapius7.autochunkloader.inspector.Inspector;
@@ -31,7 +32,6 @@ import java.math.BigDecimal;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 import static org.lapius7.autochunkloader.lang.Messages.c;
@@ -46,7 +46,6 @@ public final class Gui implements Listener {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault());
     private static final int PAGE = 45;
     private static final int MAX_PICKER_RADIUS = 8;
-    private static final long INPUT_TIMEOUT_TICKS = 20 * 60;
     private static final String[] COLORS = {"#ffa200", "#ff1f6d", "#ff3030", "#ffee32", "#4ade80", "#22d3ee", "#3b82f6", "#a855f7", "#ffffff"};
 
     /** The add screen's choices, kept while the player moves around the GUI. */
@@ -57,7 +56,8 @@ public final class Gui implements Listener {
         String name;           // null = automatic
     }
 
-    private record Input(Consumer<String> then, BukkitTask timeout) { }
+    /** An anvil waiting for a name. */
+    private record Input(AnvilView view, Consumer<String> then) { }
 
     private final AutoChunkLoaderPlugin plugin;
     private final GroupManager mgr;
@@ -67,7 +67,7 @@ public final class Gui implements Listener {
     private final UndoService undo;
     private final AclCommand command;
     private final Map<UUID, Draft> drafts = new HashMap<>();
-    private final Map<UUID, Input> inputs = new ConcurrentHashMap<>();
+    private final Map<UUID, Input> inputs = new HashMap<>();
     /** Set while a GUI click runs a command, to catch its error message. */
     private UUID running;
     private Component error;
@@ -84,17 +84,24 @@ public final class Gui implements Listener {
     }
 
     public void open(Player p) {
-        cancelInput(p.getUniqueId());
+        cancelInput(p);
         main(p);
     }
 
     public void forget(UUID u) {
         drafts.remove(u);
-        cancelInput(u);
+        inputs.remove(u);
     }
 
     public void closeAll() {
-        for (UUID u : new ArrayList<>(inputs.keySet())) cancelInput(u);
+        // listeners no longer run while disabling, so empty the anvils here or their item is handed to the player
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            Input in = inputs.remove(p.getUniqueId());
+            if (in != null) {
+                in.view.getTopInventory().clear();
+                p.closeInventory();
+            }
+        }
         for (Player p : Bukkit.getOnlinePlayers())
             if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) p.closeInventory();
     }
@@ -107,6 +114,13 @@ public final class Gui implements Listener {
     // =================================================================== events
     @EventHandler(priority = EventPriority.LOWEST)
     public void onClick(InventoryClickEvent e) {
+        Input in = inputs.get(e.getWhoClicked().getUniqueId());
+        if (in != null && e.getView().getTopInventory().equals(in.view.getTopInventory())) {
+            e.setCancelled(true);
+            if (e.getWhoClicked() instanceof Player pl && e.getRawSlot() == 2
+                    && (e.getClick().isLeftClick() || e.getClick().isRightClick())) submit(pl, in);
+            return;
+        }
         if (!(e.getView().getTopInventory().getHolder(false) instanceof Menu menu)) return;
         e.setCancelled(true); // nothing ever moves while one of our screens is open
         if (!(e.getWhoClicked() instanceof Player pl)) return;
@@ -128,41 +142,55 @@ public final class Gui implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDrag(InventoryDragEvent e) {
+        Input in = inputs.get(e.getWhoClicked().getUniqueId());
+        if (in != null && e.getView().getTopInventory().equals(in.view.getTopInventory())) e.setCancelled(true);
         if (e.getView().getTopInventory().getHolder(false) instanceof Menu) e.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onChat(AsyncChatEvent e) {
-        Player pl = e.getPlayer();
-        Input in = inputs.remove(pl.getUniqueId());
-        if (in == null) return;
-        e.setCancelled(true);
-        String text = PlainTextComponentSerializer.plainText().serialize(e.originalMessage()).trim();
+    @EventHandler
+    public void onPrepareAnvil(PrepareAnvilEvent e) {
+        AnvilView view = e.getView();
+        Input in = inputs.get(view.getPlayer().getUniqueId());
+        if (in == null || !view.getTopInventory().equals(in.view.getTopInventory())) return;
+        String text = view.getRenameText();
+        view.setRepairCost(0);
+        e.setResult(text == null || text.isBlank() ? null
+                : Menu.item(Material.NAME_TAG, 1, Component.text(text.trim()), lore("input.confirm")));
+    }
+
+    @EventHandler
+    public void onClose(InventoryCloseEvent e) {
+        UUID u = e.getPlayer().getUniqueId();
+        Input in = inputs.get(u);
+        if (in == null || !e.getInventory().equals(in.view.getTopInventory())) return;
+        e.getInventory().clear(); // before the anvil gives its items back
+        inputs.remove(u);
+    }
+
+    /** Open an anvil; the text typed there is the answer. Nothing goes through chat. */
+    private void ask(Player p, String initial, Consumer<String> then) {
+        cancelInput(p);
+        AnvilView view = MenuType.ANVIL.builder().title(t("title.input")).checkReachable(false).build(p);
+        view.getTopInventory().setItem(0, Menu.item(Material.PAPER, 1, Component.text(initial), lore("input.hint")));
+        p.openInventory(view);
+        inputs.put(p.getUniqueId(), new Input(view, then));
+    }
+
+    private void submit(Player p, Input in) {
+        String text = in.view.getRenameText();
+        if (text == null || text.isBlank()) return;
         Bukkit.getScheduler().runTask(plugin, () -> {
-            in.timeout.cancel();
-            if (!pl.isOnline()) return;
-            if (text.equalsIgnoreCase("cancel") || text.equals("キャンセル")) {
-                pl.sendMessage(m().info("gui.input.cancelled"));
-                main(pl);
-            } else in.then.accept(text);
+            if (!p.isOnline() || !inputs.remove(p.getUniqueId(), in)) return;
+            in.view.getTopInventory().clear();
+            in.then.accept(text.trim());
         });
     }
 
-    /** Close the screen and take the next chat line as the answer. */
-    private void ask(Player p, Consumer<String> then) {
-        cancelInput(p.getUniqueId());
+    private void cancelInput(Player p) {
+        Input in = inputs.remove(p.getUniqueId());
+        if (in == null) return;
+        in.view.getTopInventory().clear();
         p.closeInventory();
-        UUID u = p.getUniqueId();
-        BukkitTask timeout = Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (inputs.remove(u) != null && p.isOnline()) p.sendMessage(m().info("gui.input.timeout"));
-        }, INPUT_TIMEOUT_TICKS);
-        inputs.put(u, new Input(then, timeout));
-        p.sendMessage(m().info("gui.input.name"));
-    }
-
-    private void cancelInput(UUID u) {
-        Input in = inputs.remove(u);
-        if (in != null) in.timeout.cancel();
     }
 
     // =================================================================== helpers
@@ -339,7 +367,7 @@ public final class Gui implements Listener {
             if (c.isRightClick()) {
                 d.name = null;
                 add(p);
-            } else ask(p, text -> {
+            } else ask(p, d.name == null ? "base" : d.name, text -> {
                 Component bad = command.nameError(text);
                 if (bad == null) d.name = text;
                 add(p);
@@ -473,7 +501,7 @@ public final class Gui implements Listener {
         button(menu, 24, inspector.enabled(p) ? Material.ENDER_EYE : Material.ENDER_PEARL, "inspector",
                 c -> run(p, "inspector", again), p("state", inspector.enabled(p) ? "ON" : "OFF"));
 
-        guarded(menu, may, 30, Material.NAME_TAG, "rename", c -> ask(p, text -> {
+        guarded(menu, may, 30, Material.NAME_TAG, "rename", c -> ask(p, n, text -> {
             if (text.matches("\\S+")) {
                 Component err = acl(p, "rename " + n + " " + text);
                 detail(p, err == null ? text : n);
